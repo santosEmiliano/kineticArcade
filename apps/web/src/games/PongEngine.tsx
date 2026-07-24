@@ -20,7 +20,8 @@ export default function PongEngine() {
     paddleWidth: 15,
     paddleHeight: 80,
     ballSize: 10,
-    cpuSpeed: 100
+    cpuSpeed: 250,
+    keys: {} as Record<string, boolean>
   });
 
   // Physics and collision logic
@@ -42,6 +43,17 @@ export default function PongEngine() {
       if(isPinching) {
         gameState.current.playing = true;
       }
+    } else {
+      // Smooth keyboard movement (400 pixels per second)
+      if (gameState.current.keys['w'] || gameState.current.keys['ArrowUp']) {
+        gameState.current.playerY -= 400 * deltaTime;
+      }
+      if (gameState.current.keys['s'] || gameState.current.keys['ArrowDown']) {
+        gameState.current.playerY += 400 * deltaTime;
+      }
+      // Apply boundaries to keyboard movement too
+      if (gameState.current.playerY < 0) gameState.current.playerY = 0;
+      if ((gameState.current.playerY + gameState.current.paddleHeight) > canvasRef.current.height) gameState.current.playerY = canvasRef.current.height - gameState.current.paddleHeight;
     }
 
     if (gameState.current.playing) {
@@ -126,21 +138,22 @@ export default function PongEngine() {
 
     // Add keyboard listener
     const handleKeydown = (e: KeyboardEvent) => {
-      if (e.key === 'w' || e.key == 'ArrowUp') {
-        gameState.current.playerY -= 50;
-      }
-      if (e.key === 's' || e.key == 'ArrowDown') {
-        gameState.current.playerY += 50;
-      }
+      gameState.current.keys[e.key] = true;
       if (e.key == ' ' || e.key == 'Enter') {
         gameState.current.playing = true;
       }
     };
 
+    const handleKeyup = (e: KeyboardEvent) => {
+      gameState.current.keys[e.key] = false;
+    };
+
     window.addEventListener('keydown', handleKeydown);
+    window.addEventListener('keyup', handleKeyup);
 
     return () => {
       window.removeEventListener('keydown', handleKeydown);
+      window.removeEventListener('keyup', handleKeyup);
     };
   }, [cameraStatus])
 
