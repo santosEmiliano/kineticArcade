@@ -4,7 +4,7 @@ import { useHandTracking } from '../context/HandTrackingContext';
 
 export default function PongEngine() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { hands, cameraStatus } = useHandTracking();
+  const { hands, cameraStatus, isPinching } = useHandTracking();
 
   // The game state must live in useRef to be faster, not in useState
   const gameState = useRef({
@@ -34,6 +34,10 @@ export default function PongEngine() {
     // If the camera is on and there is a hand, we overwrite the player's Y position
     if (cameraStatus && hands) {
       gameState.current.playerY = hands[8].y * canvasRef.current.height;
+
+      if(isPinching) {
+        gameState.current.playing = true;
+      }
     }
 
     if (gameState.current.playing) {
@@ -57,12 +61,22 @@ export default function PongEngine() {
 
     if (gameState.current.ballX >= canvasRef.current.width){
       gameState.current.playerScore += 1;
+      gameState.current.playing = false;
+      // Reset ball to center
+      gameState.current.ballX = canvasRef.current.width / 2;
+      gameState.current.ballY = canvasRef.current.height / 2;
+      // Restart after 1 second
+      setTimeout(() => { gameState.current.playing = true }, 1000);
     }
 
     if (gameState.current.ballX <= 0){
       gameState.current.cpuScore += 1;
+      gameState.current.playing = false;
+      // Reset ball to center
+      gameState.current.ballX = canvasRef.current.width / 2;
+      gameState.current.ballY = canvasRef.current.height / 2;
     }
-    // 3. Draw everything
+    // Draw everything
     ctx.fillStyle = 'white';
     // Draw player
     ctx.fillRect(10, gameState.current.playerY, 15, 80); 
@@ -80,11 +94,14 @@ export default function PongEngine() {
 
     // Add keyboard listener
     const handleKeydown = (e: KeyboardEvent) => {
-      if (e.key === 'w') {
+      if (e.key === 'w' || e.key == 'ArrowUp') {
         gameState.current.playerY -= 50;
       }
-      if (e.key === 's') {
+      if (e.key === 's' || e.key == 'ArrowDown') {
         gameState.current.playerY += 50;
+      }
+      if (e.key == ' ' || e.key == 'Enter') {
+        gameState.current.playing = true;
       }
     };
 
