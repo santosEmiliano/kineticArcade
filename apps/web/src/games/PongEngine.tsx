@@ -20,7 +20,7 @@ export default function PongEngine() {
     paddleWidth: 15,
     paddleHeight: 80,
     ballSize: 10,
-    cpuSpeed: 350
+    cpuSpeed: 100
   });
 
   // Physics and collision logic
@@ -47,7 +47,7 @@ export default function PongEngine() {
     if (gameState.current.playing) {
       // Bounce palettes (Player)
       if (gameState.current.ballX <= 25 && gameState.current.ballVX < 0 && gameState.current.ballY + 10 > gameState.current.playerY && gameState.current.ballY < gameState.current.playerY + gameState.current.paddleHeight) {
-        gameState.current.ballVX = -(gameState.current.ballVX - 20); 
+        gameState.current.ballVX = -(gameState.current.ballVX - 40); 
 
         const paddleCenter = gameState.current.playerY + (gameState.current.paddleHeight / 2);
         const hitDistance = (gameState.current.ballY + 5) - paddleCenter;
@@ -56,7 +56,7 @@ export default function PongEngine() {
 
       // Bounce palettes (CPU)
       if (gameState.current.ballX >= canvasRef.current.width - 35 && gameState.current.ballVX > 0 && gameState.current.ballY + 10 > gameState.current.cpuY && gameState.current.ballY < gameState.current.cpuY + gameState.current.paddleHeight) {
-        gameState.current.ballVX = -(gameState.current.ballVX + 20);
+        gameState.current.ballVX = -(gameState.current.ballVX + 40);
 
         const paddleCenter = gameState.current.cpuY + (gameState.current.paddleHeight / 2);
         const hitDistance = (gameState.current.ballY + 5) - paddleCenter;
@@ -93,8 +93,9 @@ export default function PongEngine() {
       // Reset ball to center
       gameState.current.ballX = canvasRef.current.width / 2;
       gameState.current.ballY = canvasRef.current.height / 2;
-      // Restart after 1 second
-      setTimeout(() => { gameState.current.playing = true }, 1000);
+      
+      gameState.current.ballVX = Math.random() > 0.5 ? 200 : -200
+      gameState.current.ballVY = Math.random() > 0.5 ? 200 : -200
     }
 
     if (gameState.current.ballX <= 0){
@@ -103,6 +104,9 @@ export default function PongEngine() {
       // Reset ball to center
       gameState.current.ballX = canvasRef.current.width / 2;
       gameState.current.ballY = canvasRef.current.height / 2;
+
+      gameState.current.ballVX = Math.random() > 0.5 ? 200 : -200
+      gameState.current.ballVY = Math.random() > 0.5 ? 200 : -200
     }
     // Draw everything
     ctx.fillStyle = 'white';
