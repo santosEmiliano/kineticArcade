@@ -14,12 +14,13 @@ export default function PongEngine() {
     cpuScore: 0,
     ballX: 50,
     ballY: 50,
-    ballVX: Math.random() > 0.5 ? 400 : -400,
-    ballVY: Math.random() > 0.5 ? 400 : -400,
+    ballVX: Math.random() > 0.5 ? 200 : -200,
+    ballVY: Math.random() > 0.5 ? 200 : -200,
     playing: true,
     paddleWidth: 15,
     paddleHeight: 80,
     ballSize: 10,
+    cpuSpeed: 900
   });
 
   // Physics and collision logic
@@ -47,15 +48,29 @@ export default function PongEngine() {
       // Bounce palletes
       if (gameState.current.ballX <= 25 && gameState.current.ballVX < 0 && gameState.current.ballY + 10 > gameState.current.playerY && gameState.current.ballY < gameState.current.playerY + gameState.current.paddleHeight) {
         gameState.current.ballVX = -gameState.current.ballVX;
+        gameState.current.ballVX += 5;
       }
 
       if (gameState.current.ballX >= canvasRef.current.width - 35 && gameState.current.ballVX > 0 && gameState.current.ballY + 10 > gameState.current.cpuY && gameState.current.ballY < gameState.current.cpuY + gameState.current.paddleHeight) {
         gameState.current.ballVX = -gameState.current.ballVX;
+        gameState.current.ballVX -= 5;
       }
       // Bounce top/bottom
       if ((gameState.current.ballY <= 0 && gameState.current.ballVY < 0) || (gameState.current.ballY >= canvasRef.current.height - 10 && gameState.current.ballVY > 0)) {
         gameState.current.ballVY = -gameState.current.ballVY;
       }
+
+      const centerCpuPaddle = gameState.current.cpuY + (gameState.current.paddleHeight / 2);
+
+      if (gameState.current.ballY < centerCpuPaddle) {
+        gameState.current.cpuY -= gameState.current.cpuSpeed * deltaTime;
+      }
+      if (gameState.current.ballY > centerCpuPaddle) {
+        gameState.current.cpuY += gameState.current.cpuSpeed * deltaTime;
+      }
+
+      if (gameState.current.cpuY < 0) gameState.current.cpuY = 0;
+      if ((gameState.current.cpuY + 80) > canvasRef.current.height) gameState.current.cpuY = canvasRef.current.height - 80;
       
       // Apply movement
       gameState.current.ballX += gameState.current.ballVX * deltaTime;
