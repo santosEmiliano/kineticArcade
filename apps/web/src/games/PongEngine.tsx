@@ -35,6 +35,9 @@ export default function PongEngine() {
     if (cameraStatus && hands) {
       gameState.current.playerY = hands[8].y * canvasRef.current.height;
 
+      if (gameState.current.playerY < 0) gameState.current.playerY = 0;
+      if ((gameState.current.playerY + 80) > canvasRef.current.height) gameState.current.playerY = canvasRef.current.height - 80;
+
       if(isPinching) {
         gameState.current.playing = true;
       }
@@ -42,15 +45,15 @@ export default function PongEngine() {
 
     if (gameState.current.playing) {
       // Bounce palletes
-      if (gameState.current.ballX <= 20 && gameState.current.ballY > gameState.current.playerY && gameState.current.ballY < gameState.current.playerY + gameState.current.paddleHeight) {
+      if (gameState.current.ballX <= 25 && gameState.current.ballVX < 0 && gameState.current.ballY + 10 > gameState.current.playerY && gameState.current.ballY < gameState.current.playerY + gameState.current.paddleHeight) {
         gameState.current.ballVX = -gameState.current.ballVX;
       }
 
-      if (gameState.current.ballX >= canvasRef.current.width - 10 && gameState.current.ballY > gameState.current.cpuY && gameState.current.ballY < gameState.current.cpuY + gameState.current.paddleHeight) {
+      if (gameState.current.ballX >= canvasRef.current.width - 35 && gameState.current.ballVX > 0 && gameState.current.ballY + 10 > gameState.current.cpuY && gameState.current.ballY < gameState.current.cpuY + gameState.current.paddleHeight) {
         gameState.current.ballVX = -gameState.current.ballVX;
       }
       // Bounce top/bottom
-      if (gameState.current.ballY <= 0 || gameState.current.ballY >= canvasRef.current.height - 10) {
+      if ((gameState.current.ballY <= 0 && gameState.current.ballVY < 0) || (gameState.current.ballY >= canvasRef.current.height - 10 && gameState.current.ballVY > 0)) {
         gameState.current.ballVY = -gameState.current.ballVY;
       }
       
