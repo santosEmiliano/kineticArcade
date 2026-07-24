@@ -20,7 +20,7 @@ export default function PongEngine() {
     paddleWidth: 15,
     paddleHeight: 80,
     ballSize: 10,
-    cpuSpeed: 900
+    cpuSpeed: 350
   });
 
   // Physics and collision logic
@@ -45,15 +45,22 @@ export default function PongEngine() {
     }
 
     if (gameState.current.playing) {
-      // Bounce palletes
+      // Bounce palettes (Player)
       if (gameState.current.ballX <= 25 && gameState.current.ballVX < 0 && gameState.current.ballY + 10 > gameState.current.playerY && gameState.current.ballY < gameState.current.playerY + gameState.current.paddleHeight) {
-        gameState.current.ballVX = -gameState.current.ballVX;
-        gameState.current.ballVX += 5;
+        gameState.current.ballVX = -(gameState.current.ballVX - 20); 
+
+        const paddleCenter = gameState.current.playerY + (gameState.current.paddleHeight / 2);
+        const hitDistance = (gameState.current.ballY + 5) - paddleCenter;
+        gameState.current.ballVY = hitDistance * 10;
       }
 
+      // Bounce palettes (CPU)
       if (gameState.current.ballX >= canvasRef.current.width - 35 && gameState.current.ballVX > 0 && gameState.current.ballY + 10 > gameState.current.cpuY && gameState.current.ballY < gameState.current.cpuY + gameState.current.paddleHeight) {
-        gameState.current.ballVX = -gameState.current.ballVX;
-        gameState.current.ballVX -= 5;
+        gameState.current.ballVX = -(gameState.current.ballVX + 20);
+
+        const paddleCenter = gameState.current.cpuY + (gameState.current.paddleHeight / 2);
+        const hitDistance = (gameState.current.ballY + 5) - paddleCenter;
+        gameState.current.ballVY = hitDistance * 10;
       }
       // Bounce top/bottom
       if ((gameState.current.ballY <= 0 && gameState.current.ballVY < 0) || (gameState.current.ballY >= canvasRef.current.height - 10 && gameState.current.ballVY > 0)) {
@@ -61,12 +68,15 @@ export default function PongEngine() {
       }
 
       const centerCpuPaddle = gameState.current.cpuY + (gameState.current.paddleHeight / 2);
+      const moveAmount = gameState.current.cpuSpeed * deltaTime;
 
-      if (gameState.current.ballY < centerCpuPaddle) {
-        gameState.current.cpuY -= gameState.current.cpuSpeed * deltaTime;
-      }
-      if (gameState.current.ballY > centerCpuPaddle) {
-        gameState.current.cpuY += gameState.current.cpuSpeed * deltaTime;
+      // Evitamos el temblor comprobando si la distancia es menor a lo que se va a mover
+      if (Math.abs(gameState.current.ballY - centerCpuPaddle) < moveAmount) {
+        gameState.current.cpuY = gameState.current.ballY - (gameState.current.paddleHeight / 2);
+      } else if (gameState.current.ballY < centerCpuPaddle) {
+        gameState.current.cpuY -= moveAmount;
+      } else if (gameState.current.ballY > centerCpuPaddle) {
+        gameState.current.cpuY += moveAmount;
       }
 
       if (gameState.current.cpuY < 0) gameState.current.cpuY = 0;
