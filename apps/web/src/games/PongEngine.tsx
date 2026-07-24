@@ -37,8 +37,12 @@ export default function PongEngine() {
     }
 
     if (gameState.current.playing) {
-      // Bounce side walls
-      if (gameState.current.ballX <= 0 || gameState.current.ballX >= canvasRef.current.width - 10) {
+      // Bounce palletes
+      if (gameState.current.ballX <= 20 && gameState.current.ballY > gameState.current.playerY && gameState.current.ballY < gameState.current.playerY + gameState.current.paddleHeight) {
+        gameState.current.ballVX = -gameState.current.ballVX;
+      }
+
+      if (gameState.current.ballX >= canvasRef.current.width - 10 && gameState.current.ballY > gameState.current.cpuY && gameState.current.ballY < gameState.current.cpuY + gameState.current.paddleHeight) {
         gameState.current.ballVX = -gameState.current.ballVX;
       }
       // Bounce top/bottom
@@ -50,11 +54,11 @@ export default function PongEngine() {
       gameState.current.ballX += gameState.current.ballVX * deltaTime;
       gameState.current.ballY += gameState.current.ballVY * deltaTime;
     }
-    
     // 3. Draw everything
     ctx.fillStyle = 'white';
     // Draw player
     ctx.fillRect(10, gameState.current.playerY, 15, 80); 
+    ctx.fillRect(canvasRef.current.width - 25, gameState.current.cpuY, 15, 80); 
     // Draw ball
     ctx.fillRect(gameState.current.ballX, gameState.current.ballY, 10, 10);
   });
