@@ -54,6 +54,14 @@ export default function PongEngine() {
       gameState.current.ballX += gameState.current.ballVX * deltaTime;
       gameState.current.ballY += gameState.current.ballVY * deltaTime;
     }
+
+    if (gameState.current.ballX >= canvasRef.current.width){
+      gameState.current.playerScore += 1;
+    }
+
+    if (gameState.current.ballX <= 0){
+      gameState.current.cpuScore += 1;
+    }
     // 3. Draw everything
     ctx.fillStyle = 'white';
     // Draw player
@@ -61,6 +69,10 @@ export default function PongEngine() {
     ctx.fillRect(canvasRef.current.width - 25, gameState.current.cpuY, 15, 80); 
     // Draw ball
     ctx.fillRect(gameState.current.ballX, gameState.current.ballY, 10, 10);
+    // Player's score
+    ctx.font = "48px monospace";
+    ctx.fillText(String(gameState.current.playerScore), 200, 50);
+    ctx.fillText(String(gameState.current.cpuScore), 600, 50);
   });
 
   useEffect(() => {
