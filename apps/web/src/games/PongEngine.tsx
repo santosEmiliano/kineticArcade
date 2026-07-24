@@ -1,0 +1,90 @@
+import { useRef, useEffect } from 'react';
+import { useGameLoop } from '../hooks/useGameLoop';
+import { useHandTracking } from '../context/HandTrackingContext';
+
+export default function PongEngine() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const { hands, cameraStatus } = useHandTracking();
+
+  // The game state must live in useRef to be faster, not in useState
+  const gameState = useRef({
+    playerY: 50,
+    cpuY: 50,
+    playerScore: 0,
+    cpuScore: 0,
+    ballX: 50,
+    ballY: 50,
+    ballVX: Math.random() > 0.5 ? 400 : -400,
+    ballVY: Math.random() > 0.5 ? 400 : -400,
+    playing: true,
+    paddleWidth: 15,
+    paddleHeight: 80,
+    ballSize: 10,
+  });
+
+  // Physics and collision logic
+  useGameLoop((deltaTime) => {
+    const ctx = canvasRef.current?.getContext('2d');
+    if (!ctx || !canvasRef.current) return;
+
+    // Clear canvas
+    ctx.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
+
+    // Update positions
+    // If the camera is on and there is a hand, we overwrite the player's Y position
+    if (cameraStatus && hands) {
+      gameState.current.playerY = hands[8].y * canvasRef.current.height;
+    }
+
+    if (gameState.current.playing) {
+      // Bounce side walls
+      if (gameState.current.ballX <= 0 || gameState.current.ballX >= canvasRef.current.width - 10) {
+        gameState.current.ballVX = -gameState.current.ballVX;
+      }
+      // Bounce top/bottom
+      if (gameState.current.ballY <= 0 || gameState.current.ballY >= canvasRef.current.height - 10) {
+        gameState.current.ballVY = -gameState.current.ballVY;
+      }
+      
+      // Apply movement
+      gameState.current.ballX += gameState.current.ballVX * deltaTime;
+      gameState.current.ballY += gameState.current.ballVY * deltaTime;
+    }
+    
+    // 3. Draw everything
+    ctx.fillStyle = 'white';
+    // Draw player
+    ctx.fillRect(10, gameState.current.playerY, 15, 80); 
+    // Draw ball
+    ctx.fillRect(gameState.current.ballX, gameState.current.ballY, 10, 10);
+  });
+
+  useEffect(() => {
+    if (cameraStatus) return;
+
+    // Add keyboard listener
+    const handleKeydown = (e: KeyboardEvent) => {
+      if (e.key === 'w') {
+        gameState.current.playerY -= 50;
+      }
+      if (e.key === 's') {
+        gameState.current.playerY += 50;
+      }
+    };
+
+    window.addEventListener('keydown', handleKeydown);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeydown);
+    };
+  }, [cameraStatus])
+
+  return (
+    <canvas 
+      ref={canvasRef} 
+      width={800} 
+      height={600} 
+      className="bg-slate-900 rounded-2xl shadow-2xl"
+    />
+  );
+}
