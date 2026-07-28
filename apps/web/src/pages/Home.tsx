@@ -41,16 +41,16 @@ export default function Home() {
       {/* MID SECTION: SHELF */}
       <div className="flex-1 flex flex-col justify-center max-w-7xl mx-auto w-full mt-4">
         
-        {/* Mockup Tabs */}
-        <div className="flex gap-4 px-8 mb-4">
-          <button className="bg-cozy-800 text-white px-6 py-2 rounded-md font-bold text-sm shadow-md hover:bg-cozy-900 transition-colors">
-            🕹️ ARCADE
+        {/* Centered UI Tabs */}
+        <div className="flex justify-center items-center gap-6 mb-8 mt-2 w-full">
+          <button className="bg-[#2B231D] text-white px-6 py-2 rounded-full font-bold text-xs tracking-widest shadow-[0_4px_10px_rgba(0,0,0,0.2)] hover:bg-[#3B3028] transition-colors border border-[#4A3B2F]">
+            🕹️ MODO ARCADE
           </button>
-          <div className="bg-[#2B231D] text-[#C2B09F] px-4 py-2 rounded-md font-mono text-sm shadow-inner">
-            01 / 02
+          <div className="bg-[#E6D8CA]/50 text-[#2B231D] px-5 py-2 rounded-full font-mono text-xs font-bold shadow-inner border border-[#C2B09F]/30 backdrop-blur-sm">
+            PÁGINA 01 / 02
           </div>
-          <div className="ml-auto text-cozy-800/50 text-sm font-medium tracking-wide self-end pb-2">
-            🖱️ Arrastra un cartucho hasta la consola
+          <div className="text-[#8B5A2B] text-xs font-bold tracking-widest uppercase bg-white/40 px-5 py-2 rounded-full shadow-sm backdrop-blur-sm border border-white/50">
+            🖱️ Arrastra un cartucho al VHS
           </div>
         </div>
 
