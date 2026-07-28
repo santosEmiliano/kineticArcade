@@ -54,8 +54,8 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Shelf Background Asset (Placeholder) */}
-        <div className="bg-[#F3EBE1] border-[3px] border-[#634E3F] rounded-[2rem] mx-8 shadow-inner relative z-30">
+        {/* Transparent Shelf Container */}
+        <div className="mx-8 relative z-30">
           <Shelf>
             {GAMES.map((game) => (
               <Cartridge

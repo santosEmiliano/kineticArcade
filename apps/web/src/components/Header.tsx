@@ -10,8 +10,8 @@ export default function Header({ cameraStatus, setCameraStatus }: HeaderProps) {
   }
 
   return (
-    <header className="w-full px-12 py-6 flex justify-between items-center bg-[#E6D8CA]/30 border-b border-[#C2B09F]/30 backdrop-blur-md z-50">
-      <h1 className="text-3xl font-black text-cozy-900 tracking-tighter font-serif italic">
+    <header className="w-full px-12 py-6 flex justify-between items-center bg-transparent z-50">
+      <h1 className="text-3xl font-black text-cozy-900 tracking-tighter font-serif italic drop-shadow-sm">
         Kinetic<span className="text-cozy-accent">Arcade</span>
       </h1>
       

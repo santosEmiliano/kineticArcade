@@ -11,7 +11,7 @@ function App() {
   const { hands, cameraStatus, setCameraStatus, isPinching } = useHandTracking();
 
   return (
-    <div className="h-screen w-screen overflow-hidden bg-cozy-100 font-cozy flex flex-col selection:bg-cozy-accent selection:text-white">
+    <div className="h-screen w-screen overflow-hidden bg-cozy-100 bg-[url('/bg-cozy.jpg')] bg-cover bg-center bg-no-repeat font-cozy flex flex-col selection:bg-cozy-accent selection:text-white">
       <VirtualCursor x={hands?.[8]?.x} y={hands?.[8]?.y} isPinching={isPinching} />
       <HandOverlay landmarks={hands} />
       <Header cameraStatus={cameraStatus} setCameraStatus={setCameraStatus}/>
