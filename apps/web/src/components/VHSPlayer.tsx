@@ -39,7 +39,7 @@ export default function VHSPlayer({ isInserting }: VHSPlayerProps) {
         className="w-96 h-16 bg-[#2B231D] rounded-lg shadow-inner border-t-4 border-black/50 flex flex-col items-center justify-center relative overflow-hidden"
       >
         {!isInserting && (
-          <span className="text-[#634E3F] text-xs tracking-[0.2em] uppercase font-bold mt-1">
+          <span className="text-cozy-300/80 text-xs tracking-[0.2em] uppercase font-bold mt-1">
             Inserta un cartucho
           </span>
         )}

@@ -11,9 +11,9 @@ export default function Shelf({ children }: ShelfProps) {
       <div className="absolute top-[60%] left-0 right-0 h-[2px] bg-cozy-800/20 -z-10" />
       
       {/* Scrollable container for the cartridges */}
-      <div className="flex gap-8 overflow-x-auto pb-12 pt-8 px-8 snap-x snap-mandatory hide-scrollbar">
+      <div className="flex justify-center flex-wrap gap-8 pb-12 pt-8 px-8">
         {React.Children.map(children, (child, index) => (
-          <div key={index} className="snap-center">
+          <div key={index}>
             {child}
           </div>
         ))}

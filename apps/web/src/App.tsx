@@ -11,15 +11,17 @@ function App() {
   const { hands, cameraStatus, setCameraStatus, isPinching } = useHandTracking();
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans selection:bg-indigo-500/30">
+    <div className="h-screen w-screen overflow-hidden bg-cozy-100 font-cozy flex flex-col selection:bg-cozy-accent selection:text-white">
       <VirtualCursor x={hands?.[8]?.x} y={hands?.[8]?.y} isPinching={isPinching} />
       <HandOverlay landmarks={hands} />
       <Header cameraStatus={cameraStatus} setCameraStatus={setCameraStatus}/>
     
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/game/:gameId" element={<GameScreen />} />
-      </Routes>
+      <div className="flex-1 overflow-hidden flex flex-col relative">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/game/:gameId" element={<GameScreen />} />
+        </Routes>
+      </div>
     </div>
   )
 }
