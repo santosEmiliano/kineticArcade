@@ -1,1 +1,15 @@
 @import "tailwindcss";
+
+@theme {
+  /* Cozy Arcade Palette */
+  --color-cozy-100: #F3EBE1; /* Main background */
+  --color-cozy-200: #E6D8CA; /* Cartridges / Light elements */
+  --color-cozy-300: #C2B09F; /* Borders / Lines */
+  --color-cozy-800: #5C4B41; /* Text / Console Body */
+  --color-cozy-900: #42352E; /* Console Slots / Dark accents */
+  --color-cozy-accent: #B25A40; /* Rust/Red for buttons & notifications */
+}
+
+body {
+  @apply bg-cozy-100 text-cozy-800 antialiased;
+}
