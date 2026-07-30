@@ -1,17 +1,14 @@
 import { motion } from 'framer-motion';
-import { Power } from 'lucide-react';
 import React from 'react';
 
 export interface CartridgeProps {
-  id: string;
   title: string;
-  subtitle: string;
   icon?: React.ReactNode;
-  onDragEnd?: (event: any, info: any) => void;
+  onDragEnd?: (event: unknown, info: unknown) => void;
   isStatic?: boolean;
 }
 
-export default function Cartridge({ id, title, subtitle, icon, onDragEnd, isStatic }: CartridgeProps) {
+export default function Cartridge({ title, icon, onDragEnd, isStatic }: CartridgeProps) {
   return (
     <motion.div
       drag={!isStatic}

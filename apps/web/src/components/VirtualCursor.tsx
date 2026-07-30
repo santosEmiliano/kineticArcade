@@ -7,9 +7,7 @@ interface VirtualCursorProps {
 }
 
 export const VirtualCursor: React.FC<VirtualCursorProps> = ({ x, y, isPinching }) => {
-  // If no valid coordinates, don't render the cursor
-  if (typeof x !== 'number' || typeof y !== 'number') return null;
-
+  
   useEffect(() => {
     if (isPinching){
       const pixelX = x * window.innerWidth;
@@ -18,6 +16,9 @@ export const VirtualCursor: React.FC<VirtualCursorProps> = ({ x, y, isPinching }
       if(element) element.click();
     }
   }, [isPinching])
+  
+  // If no valid coordinates, don't render the cursor
+  if (typeof x !== 'number' || typeof y !== 'number') return null;
   
   return (
     <div

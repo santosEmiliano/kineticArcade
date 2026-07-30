@@ -3,7 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import Shelf from '../components/Shelf';
 import Cartridge from '../components/Cartridge';
-import VHSPlayer, { playInsertSound } from '../components/VHSPlayer';
+import VHSPlayer from '../components/VHSPlayer';
+import { playInsertSound } from '../components/utils'
 
 // Get all available game engine files
 const enginePaths = Object.keys(import.meta.glob('../games/*Engine.tsx'));

@@ -1,8 +1,11 @@
 import React, { createContext, useContext, useState, useEffect, useRef, ReactNode } from 'react';
 
+type Landmark = { x: number; y: number; z: number };
+type HandLandmarks = Landmark[];
+
 // Data available for all the app
 interface HandTrackingContextType {
-  hands: any;
+  hands: HandLandmarks | null;
   cameraStatus: boolean;
   setCameraStatus: (status: boolean) => void;
   isPinching: boolean;
@@ -11,13 +14,13 @@ interface HandTrackingContextType {
 const HandTrackingContext = createContext<HandTrackingContextType | undefined>(undefined);
 
 export function HandTrackingProvider({ children }: { children: ReactNode }) {
-  const [hands, setHands] = useState<any>(null);
+  const [hands, setHands] = useState<HandLandmarks | null>(null);
   const [cameraStatus, setCameraStatus] = useState(false);
   const [isPinching, setIsPinching] = useState(false);
   
   const scrollStartY = useRef<number | null>(null);
 
-  const evaluatePinch = (landmarks) => {
+  const evaluatePinch = (landmarks: unknown) => {
     const indexTip = landmarks[8];
     const thumbTip = landmarks[4];
     const distance = Math.sqrt(
