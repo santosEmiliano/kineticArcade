@@ -6,7 +6,6 @@ export default function PongEngine() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { hands, cameraStatus, isPinching } = useHandTracking();
 
-  // eslint-disable-next-line react-hooks/purity
   const gameState = useRef({
     playerY: 50,
     cpuY: 50,
@@ -14,8 +13,8 @@ export default function PongEngine() {
     cpuScore: 0,
     ballX: 50,
     ballY: 50,
-    ballVX: Math.random() > 0.5 ? 200 : -200,
-    ballVY: Math.random() > 0.5 ? 200 : -200,
+    ballVX: 200,
+    ballVY: 200,
     playing: true,
     paddleWidth: 15,
     paddleHeight: 80,
@@ -23,6 +22,11 @@ export default function PongEngine() {
     cpuSpeed: 250,
     keys: {} as Record<string, boolean>
   });
+
+  useEffect(() => {
+    gameState.current.ballVX = Math.random() > 0.5 ? 200 : -200;
+    gameState.current.ballVY = Math.random() > 0.5 ? 200 : -200;
+  }, []);
 
   // Physics and collision logic
   useGameLoop((deltaTime) => {
