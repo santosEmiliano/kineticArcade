@@ -1,30 +1,35 @@
-import React, { createContext, useContext, useState, useEffect, useRef, ReactNode } from 'react';
+/* eslint-disable react-refresh/only-export-components */
+
+import { createContext, useContext, useState, useEffect, useRef } from 'react';
+import type { ReactNode } from 'react';
+
+type Landmark = { x: number; y: number; z: number };
+type HandLandmarks = Landmark[];
 
 // Data available for all the app
 interface HandTrackingContextType {
-  hands: any;
+  hands: HandLandmarks | null;
   cameraStatus: boolean;
   setCameraStatus: (status: boolean) => void;
   isPinching: boolean;
+  backendConnected: boolean | null;
 }
 
 const HandTrackingContext = createContext<HandTrackingContextType | undefined>(undefined);
 
 export function HandTrackingProvider({ children }: { children: ReactNode }) {
-  const [hands, setHands] = useState<any>(null);
+  const [hands, setHands] = useState<HandLandmarks | null>(null);
   const [cameraStatus, setCameraStatus] = useState(false);
-  const [isPinching, setIsPinching] = useState(false);
+  const [backendConnected, setBackendConnected] = useState<boolean | null>(null);
   
   const scrollStartY = useRef<number | null>(null);
 
-  const evaluatePinch = (landmarks) => {
-    const indexTip = landmarks[8];
-    const thumbTip = landmarks[4];
-    const distance = Math.sqrt(
-      Math.pow(indexTip.x - thumbTip.x, 2) + Math.pow(indexTip.y - thumbTip.y, 2)
-    );
-
-    setIsPinching(distance < 0.05)
+  let isPinching = false;
+  if (hands) {
+    const indexTip = hands[8];
+    const thumbTip = hands[4];
+    const distance = Math.sqrt(Math.pow(indexTip.x - thumbTip.x, 2) + Math.pow(indexTip.y - thumbTip.y, 2));
+    isPinching = distance < 0.05;
   }
 
   useEffect(() => {
@@ -47,7 +52,6 @@ export function HandTrackingProvider({ children }: { children: ReactNode }) {
       }
     } else {
       scrollStartY.current = null;
-      evaluatePinch(hands);
     }
   }, [hands]);
 
@@ -58,6 +62,15 @@ export function HandTrackingProvider({ children }: { children: ReactNode }) {
     
     socket.addEventListener("open", () => {
       console.log("Conexión exitosa al servidor.");
+      setBackendConnected(true);
+    });
+
+    socket.addEventListener("error", () => {
+      setBackendConnected(false);
+    });
+
+    socket.addEventListener("close", () => {
+      setBackendConnected(false);
     });
 
     socket.addEventListener("message", (event: MessageEvent) => {
@@ -76,7 +89,7 @@ export function HandTrackingProvider({ children }: { children: ReactNode }) {
   }, [cameraStatus])
 
   return (
-    <HandTrackingContext.Provider value={{ hands, cameraStatus, setCameraStatus, isPinching }}>
+    <HandTrackingContext.Provider value={{ hands, cameraStatus, setCameraStatus, isPinching, backendConnected }}>
       {children}
     </HandTrackingContext.Provider>
   );

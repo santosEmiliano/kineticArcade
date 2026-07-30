@@ -13,7 +13,7 @@ export default function GameCard({ title, id, image }: GameCardProps) {
     <div className="group flex flex-col rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden hover:shadow-xl hover:shadow-slate-200/10 dark:hover:shadow-black/50 hover:-translate-y-1 transition-all duration-300">
       
       {/* Image container */}
-      <div className="aspect-[16/9] w-full bg-slate-100 dark:bg-slate-800 overflow-hidden relative border-b border-slate-100 dark:border-slate-800">
+      <div className="aspect-video w-full bg-slate-100 dark:bg-slate-800 overflow-hidden relative border-b border-slate-100 dark:border-slate-800">
         <img 
           src={image} 
           alt={title} 

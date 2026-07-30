@@ -6,8 +6,8 @@ import { useEffect, useRef } from 'react';
  * @param isRunning Boolean to pause or resume the game.
  */
 export function useGameLoop(callback: (deltaTime: number) => void, isRunning: boolean = true) {
-  const requestRef = useRef<number>();
-  const previousTimeRef = useRef<number>();
+  const requestRef = useRef<number | undefined>(undefined);
+  const previousTimeRef = useRef<number | undefined>(undefined);
   
   // We store the callback in a ref so that requestAnimationFrame 
   // always reads the most recent version of your variables without restarting the cycle

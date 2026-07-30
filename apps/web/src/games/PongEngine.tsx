@@ -6,7 +6,6 @@ export default function PongEngine() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { hands, cameraStatus, isPinching } = useHandTracking();
 
-  // The game state must live in useRef to be faster, not in useState
   const gameState = useRef({
     playerY: 50,
     cpuY: 50,
@@ -14,8 +13,8 @@ export default function PongEngine() {
     cpuScore: 0,
     ballX: 50,
     ballY: 50,
-    ballVX: Math.random() > 0.5 ? 200 : -200,
-    ballVY: Math.random() > 0.5 ? 200 : -200,
+    ballVX: 200,
+    ballVY: 200,
     playing: true,
     paddleWidth: 15,
     paddleHeight: 80,
@@ -23,6 +22,11 @@ export default function PongEngine() {
     cpuSpeed: 250,
     keys: {} as Record<string, boolean>
   });
+
+  useEffect(() => {
+    gameState.current.ballVX = Math.random() > 0.5 ? 200 : -200;
+    gameState.current.ballVY = Math.random() > 0.5 ? 200 : -200;
+  }, []);
 
   // Physics and collision logic
   useGameLoop((deltaTime) => {
@@ -36,6 +40,7 @@ export default function PongEngine() {
     // If the camera is on and there is a hand, we overwrite the player's Y position
     if (cameraStatus && hands) {
       gameState.current.playerY = hands[8].y * canvasRef.current.height;
+
 
       if (gameState.current.playerY < 0) gameState.current.playerY = 0;
       if ((gameState.current.playerY + 80) > canvasRef.current.height) gameState.current.playerY = canvasRef.current.height - 80;
