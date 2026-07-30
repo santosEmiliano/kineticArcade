@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
+import { useHandTracking } from '../context/HandTrackingContext';
 
 // Premium curated colors for the drawing palette
 const COLORS = [
@@ -21,6 +22,8 @@ export default function WhiteboardExperience() {
   // Visual states controlled by the UI
   const [activeColor, setActiveColor] = useState(COLORS[0].value);
   const [activeSize, setActiveSize] = useState(SIZES[1].size);
+
+  const { hands, cameraStatus, isPinching } = useHandTracking();
 
   const handleClear = () => {
     const canvas = canvasRef.current;
@@ -82,6 +85,34 @@ export default function WhiteboardExperience() {
 
     ctx.closePath();
   }
+
+  useEffect(() => {
+    if(!hands || !cameraStatus) return;
+
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+
+    const screenX = hands[8].x * window.innerWidth;
+    const screenY = hands[8].y * window.innerHeight;
+
+    const canvasX = screenX - rect.left;
+    const canvasY = screenY - rect.top;
+
+    const mockEvent = { nativeEvent: { offsetX: canvasX, offsetY: canvasY } };
+
+    if(isPinching) {
+      if (!isDrawing.current) {
+        iniciarDibujo(mockEvent);
+      } else {
+        dibujar(mockEvent);
+      }
+    } else {
+      if (isDrawing.current) {
+        detenerDibujo(mockEvent);
+      }
+    }
+  }, [hands, cameraStatus, isPinching]);
 
   return (
     <div className="w-full h-[600px] bg-white rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.15)] border border-cozy-200 relative overflow-hidden flex flex-col items-center justify-center">
