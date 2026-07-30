@@ -12,6 +12,7 @@ interface HandTrackingContextType {
   cameraStatus: boolean;
   setCameraStatus: (status: boolean) => void;
   isPinching: boolean;
+  backendConnected: boolean | null;
 }
 
 const HandTrackingContext = createContext<HandTrackingContextType | undefined>(undefined);
@@ -19,6 +20,7 @@ const HandTrackingContext = createContext<HandTrackingContextType | undefined>(u
 export function HandTrackingProvider({ children }: { children: ReactNode }) {
   const [hands, setHands] = useState<HandLandmarks | null>(null);
   const [cameraStatus, setCameraStatus] = useState(false);
+  const [backendConnected, setBackendConnected] = useState<boolean | null>(null);
   
   const scrollStartY = useRef<number | null>(null);
 
@@ -60,6 +62,15 @@ export function HandTrackingProvider({ children }: { children: ReactNode }) {
     
     socket.addEventListener("open", () => {
       console.log("Conexión exitosa al servidor.");
+      setBackendConnected(true);
+    });
+
+    socket.addEventListener("error", () => {
+      setBackendConnected(false);
+    });
+
+    socket.addEventListener("close", () => {
+      setBackendConnected(false);
     });
 
     socket.addEventListener("message", (event: MessageEvent) => {
@@ -78,7 +89,7 @@ export function HandTrackingProvider({ children }: { children: ReactNode }) {
   }, [cameraStatus])
 
   return (
-    <HandTrackingContext.Provider value={{ hands, cameraStatus, setCameraStatus, isPinching }}>
+    <HandTrackingContext.Provider value={{ hands, cameraStatus, setCameraStatus, isPinching, backendConnected }}>
       {children}
     </HandTrackingContext.Provider>
   );
