@@ -1,18 +1,31 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useMemo } from 'react';
 
 const NO_SIGNAL = { default: () => <div className="text-cozy-800 font-mono text-xl">EXPERIENCE NOT FOUND</div> };
 
-const EXPERIENCES: Record<string, React.LazyExoticComponent<React.ComponentType<unknown>>> = {
-  'whiteboard': lazy(() => import('../experiences/WhiteboardExperience.tsx').catch(() => NO_SIGNAL)),
-};
+// Dynamic loader dictionary
+const experienceModules = import.meta.glob('../experiences/*Experience.tsx');
 
 export default function ExperienceScreen() {
   const { experienceId } = useParams();
   const navigate = useNavigate();
 
-  const Experience = experienceId ? EXPERIENCES[experienceId] : null;
+  const Experience = useMemo(() => {
+    if (!experienceId) return null;
+    
+    // Convert e.g. 'audio-mixer' to 'AudioMixer'
+    const formattedName = experienceId.split('-').map(p => p.charAt(0).toUpperCase() + p.slice(1)).join('');
+    const expectedPath = `../experiences/${formattedName}Experience.tsx`.toLowerCase();
+    
+    // Find the matching path in the glob dictionary
+    const path = Object.keys(experienceModules).find(p => p.toLowerCase() === expectedPath);
+    
+    if (path) {
+      return lazy(() => (experienceModules[path] as () => Promise<any>)().catch(() => NO_SIGNAL));
+    }
+    return lazy(() => Promise.resolve(NO_SIGNAL));
+  }, [experienceId]);
 
   return (
     <motion.div 
