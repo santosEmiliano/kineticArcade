@@ -77,7 +77,7 @@ export default function Home() {
           <button  
              onClick={prevPage}
              disabled={currentPage === 0}
-             className="w-12 h-12 flex-shrink-0 bg-[#2B231D] text-[#E6D8CA] rounded-full shadow-[0_5px_15px_rgba(0,0,0,0.5)] flex items-center justify-center text-xl font-bold disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#3B3028] transition-colors border-2 border-[#4A3B2F]"
+             className="w-12 h-12 shrink-0 bg-[#2B231D] text-cozy-200 rounded-full shadow-[0_5px_15px_rgba(0,0,0,0.5)] flex items-center justify-center text-xl font-bold disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#3B3028] transition-colors border-2 border-[#4A3B2F]"
           >
              {'<'}
           </button>
@@ -97,7 +97,7 @@ export default function Home() {
           <button 
              onClick={nextPage}
              disabled={currentPage >= totalPages - 1}
-             className="w-12 h-12 flex-shrink-0 bg-[#2B231D] text-[#E6D8CA] rounded-full shadow-[0_5px_15px_rgba(0,0,0,0.5)] flex items-center justify-center text-xl font-bold disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#3B3028] transition-colors border-2 border-[#4A3B2F]"
+             className="w-12 h-12 shrink-0 bg-[#2B231D] text-cozy-200 rounded-full shadow-[0_5px_15px_rgba(0,0,0,0.5)] flex items-center justify-center text-xl font-bold disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#3B3028] transition-colors border-2 border-[#4A3B2F]"
           >
              {'>'}
           </button>
