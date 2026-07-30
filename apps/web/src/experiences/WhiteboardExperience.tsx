@@ -46,6 +46,10 @@ export default function WhiteboardExperience() {
     if (!ctx) return;
 
     ctx.beginPath();
+    ctx.lineWidth = activeSize;
+    ctx.strokeStyle = activeColor;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
     ctx.moveTo(x, y);
   }
 
