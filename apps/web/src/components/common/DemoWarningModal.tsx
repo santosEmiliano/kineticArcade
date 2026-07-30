@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { useHandTracking } from '../context/HandTrackingContext';
+import { useHandTracking } from '../../context/HandTrackingContext';
 
 export default function DemoWarningModal() {
   const { backendConnected, cameraStatus, setCameraStatus } = useHandTracking();
