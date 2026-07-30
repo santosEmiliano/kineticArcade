@@ -1,17 +1,14 @@
 import { motion } from 'framer-motion';
-import { Power } from 'lucide-react';
 import React from 'react';
 
 export interface CartridgeProps {
-  id: string;
   title: string;
-  subtitle: string;
   icon?: React.ReactNode;
-  onDragEnd?: (event: any, info: any) => void;
+  onDragEnd?: (event: unknown, info: unknown) => void;
   isStatic?: boolean;
 }
 
-export default function Cartridge({ id, title, subtitle, icon, onDragEnd, isStatic }: CartridgeProps) {
+export default function Cartridge({ title, icon, onDragEnd, isStatic }: CartridgeProps) {
   return (
     <motion.div
       drag={!isStatic}
@@ -20,7 +17,7 @@ export default function Cartridge({ id, title, subtitle, icon, onDragEnd, isStat
       whileHover={isStatic ? {} : { y: -8, scale: 1.02 }}
       whileTap={isStatic ? {} : { scale: 0.95, cursor: "grabbing" }}
       onDragEnd={onDragEnd}
-      className={`relative flex-shrink-0 w-48 h-64 bg-[#262626] rounded-md shadow-[0_10px_20px_rgba(0,0,0,0.5)] border-t-2 border-[#4A4A4A] border-b-[6px] border-[#0A0A0A] border-l-2 border-r-2 border-[#1A1A1A] flex flex-col items-center p-3 overflow-hidden z-40 ${!isStatic ? 'cursor-grab group' : ''}`}
+      className={`relative shrink-0 w-48 h-64 bg-[#262626] rounded-md shadow-[0_10px_20px_rgba(0,0,0,0.5)] border-t-2 border-t-[#1A1A1A] border-b-[6px] border-b-[#0A0A0A] border-x-2 border-x-[#1A1A1A] flex flex-col items-center p-3 overflow-hidden z-40 ${!isStatic ? 'cursor-grab group' : ''}`}
       style={{ touchAction: "none" }}
     >
       {/* Molded plastic ridges at the top */}
@@ -33,15 +30,15 @@ export default function Cartridge({ id, title, subtitle, icon, onDragEnd, isStat
       </div>
       
       {/* VHS Tape Window */}
-      <div className="w-full h-16 bg-[#0A0A0A] rounded-lg mt-4 relative border-t-2 border-black border-b border-[#3A3A3A] flex justify-between items-center px-4 overflow-hidden shadow-inner">
+      <div className="w-full h-16 bg-[#0A0A0A] rounded-lg mt-4 relative border-t-2 border-t-black border-b border-b-[#3A3A3A] flex justify-between items-center px-4 overflow-hidden shadow-inner">
         {/* Left Reel */}
         <div className="w-12 h-12 rounded-full border-4 border-[#1A1A1A] flex items-center justify-center relative z-10 bg-[#111]">
            <div className="w-3 h-3 bg-[#444] rounded-full shadow-inner" />
         </div>
         {/* Center tape bridge */}
         <div className="absolute top-1/2 left-0 w-full h-6 bg-[#111] -translate-y-1/2 flex flex-col justify-between py-1">
-          <div className="w-full h-[1px] bg-white/5" />
-          <div className="w-full h-[1px] bg-white/5" />
+          <div className="w-full h-px bg-white/5" />
+          <div className="w-full h-px bg-white/5" />
         </div>
         {/* Right Reel */}
         <div className="w-12 h-12 rounded-full border-4 border-[#1A1A1A] flex items-center justify-center relative z-10 bg-[#111]">
@@ -50,10 +47,10 @@ export default function Cartridge({ id, title, subtitle, icon, onDragEnd, isStat
       </div>
       
       {/* Front Sticker Label */}
-      <div className="w-full h-24 bg-[#F3EBE1] rounded-sm mt-4 relative shadow-[0_2px_5px_rgba(0,0,0,0.8)] border-b border-r border-[#D3C9BC] flex flex-col overflow-hidden">
+      <div className="w-full h-24 bg-cozy-100 rounded-sm mt-4 relative shadow-[0_2px_5px_rgba(0,0,0,0.8)] border-b border-r border-[#D3C9BC] flex flex-col overflow-hidden">
         
         {/* Classic red VHS stripe */}
-        <div className="w-full h-4 bg-[#B25A40] border-b-2 border-[#8A422D]" />
+        <div className="w-full h-4 bg-cozy-accent border-b-2 border-[#8A422D]" />
         
         {/* Icon & Details */}
         <div className="flex flex-col items-center justify-center flex-1 w-full px-2 pb-2">

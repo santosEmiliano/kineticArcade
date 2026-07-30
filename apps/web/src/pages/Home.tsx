@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import type { PanInfo } from 'framer-motion';
 import Shelf from '../components/Shelf';
 import Cartridge from '../components/Cartridge';
-import VHSPlayer, { playInsertSound } from '../components/VHSPlayer';
+import VHSPlayer from '../components/VHSPlayer';
+import { playInsertSound } from '../components/utils'
 
 // Get all available game engine files
 const enginePaths = Object.keys(import.meta.glob('../games/*Engine.tsx'));
@@ -36,7 +38,7 @@ export default function Home() {
     if (currentPage > 0) setCurrentPage(p => p - 1);
   };
 
-  const handleDragEnd = (e: any, info: any, gameId: string) => {
+  const handleDragEnd = (_e: MouseEvent | TouchEvent | PointerEvent, info: PanInfo, gameId: string) => {
     // Obtenemos las coordenadas exactas del mouse/dedo al soltar
     const { x, y } = info.point;
     const dropzone = document.getElementById('vhs-dropzone');
@@ -75,7 +77,7 @@ export default function Home() {
           <button  
              onClick={prevPage}
              disabled={currentPage === 0}
-             className="w-12 h-12 flex-shrink-0 bg-[#2B231D] text-[#E6D8CA] rounded-full shadow-[0_5px_15px_rgba(0,0,0,0.5)] flex items-center justify-center text-xl font-bold disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#3B3028] transition-colors border-2 border-[#4A3B2F]"
+             className="w-12 h-12 shrink-0 bg-[#2B231D] text-cozy-200 rounded-full shadow-[0_5px_15px_rgba(0,0,0,0.5)] flex items-center justify-center text-xl font-bold disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#3B3028] transition-colors border-2 border-[#4A3B2F]"
           >
              {'<'}
           </button>
@@ -84,11 +86,9 @@ export default function Home() {
             {displayedGames.map((game) => (
               <div key={game.id} style={{ opacity: insertingId === game.id ? 0 : 1 }} className="transition-opacity duration-300">
                 <Cartridge
-                  id={game.id}
                   title={game.title}
-                  subtitle={game.subtitle}
                   icon={game.icon}
-                  onDragEnd={(e, info) => handleDragEnd(e, info, game.id)}
+                  onDragEnd={(_e, info) => handleDragEnd(_e as MouseEvent | TouchEvent | PointerEvent, info as PanInfo, game.id)}
                 />
               </div>
             ))}
@@ -97,7 +97,7 @@ export default function Home() {
           <button 
              onClick={nextPage}
              disabled={currentPage >= totalPages - 1}
-             className="w-12 h-12 flex-shrink-0 bg-[#2B231D] text-[#E6D8CA] rounded-full shadow-[0_5px_15px_rgba(0,0,0,0.5)] flex items-center justify-center text-xl font-bold disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#3B3028] transition-colors border-2 border-[#4A3B2F]"
+             className="w-12 h-12 shrink-0 bg-[#2B231D] text-cozy-200 rounded-full shadow-[0_5px_15px_rgba(0,0,0,0.5)] flex items-center justify-center text-xl font-bold disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#3B3028] transition-colors border-2 border-[#4A3B2F]"
           >
              {'>'}
           </button>
