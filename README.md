@@ -1,13 +1,27 @@
 # KineticArcade
 
-> A modern, interactive web-based game gallery where you are the controller. Play classic arcade games using nothing but your hands and computer vision.
+> An interactive web-based gallery where you are the controller. Play classic arcade games, draw on whiteboards, and manipulate audio using nothing but your hands and computer vision.
 
-<!-- Placeholder for future banner  ![KineticArcade Banner](https://via.placeholder.com/1200x400?text=KineticArcade+-+Gesture+Controlled+Gaming) -->
+🌐 **[Play the Demo Live on GitHub Pages](https://santosemiliano.github.io/kineticArcade/)** _(Note: The live demo operates in static mode. For full camera integration, run the backend locally)._
 
+<div align="center">
+  <img src="docs/GalleryStatic.png" width="80%" alt="Kinetic Arcade Gallery" />
+</div>
 ## 🚀 About The Project
 
-KineticArcade is an experimental web application that bridges the gap between classic arcade gaming and modern computer vision. Instead of using a keyboard or mouse, players control games using hand gestures captured by a webcam.
-The project uses **MediaPipe** to detect 21 3D landmarks on the player's hands in real-time. These coordinates are streamed instantly via **WebSockets** to a **React** frontend, translating physical movements into in-game actions seamlessly.
+KineticArcade is an experimental web application that bridges the gap between digital interfaces and modern computer vision. Instead of using a keyboard or mouse, users control the browser using hand gestures captured by a webcam.
+
+While it started as a retro game gallery, the vision has expanded to include a variety of kinetic experiences:
+
+- 🕹️ **Arcade Games:** Play Pong, Space Invaders, and other upcoming arcade games.
+- 🎨 **Whiteboards:** Draw and erase on a virtual canvas using your index finger.
+- 🎛️ **Audio Manipulation:** Edit audio parameters in real-time (e.g., increasing or decreasing pitch by spreading or pinching your fingers).
+
+  The project uses **MediaPipe** to detect 21 3D landmarks on the player's hands in real-time. These coordinates are streamed instantly via **WebSockets** to a **React** frontend, translating physical movements into in-game actions seamlessly.
+
+<div align="center">
+  <img src="docs/GalleryActive.png" width="80%" alt="Hand Tracking in Action" />
+</div>
 
 ### ✨ Features
 
@@ -47,7 +61,13 @@ KineticArcade/
 - [x] Frontend: React Router implementation & UI Gallery
 - [x] Frontend: Custom 60fps Game Engine hook (`useGameLoop`)
 - [x] **Game 1:** Pong (Vector physics, CPU AI, Pinch to start, Y-axis control)
+
+<div align="center">
+  <img src="docs/GamePreview.png" width="80%" alt="In-Game Preview" />
+</div>
 - [ ] **Game 2:** Space Invaders (Pinch to shoot, X-axis to steer)
+- [ ] **Experience 1:** Virtual Whiteboard (Index finger to draw, open palm to erase)
+- [ ] **Experience 2:** Kinetic Audio Mixer (Distance between fingers maps to pitch/volume)
 
 ## 🛠️ Installation & Setup
 
@@ -77,11 +97,14 @@ pnpm install
 ```
 
 ### 3. Running the Project
+
 Thanks to **Turborepo**, you don't need to manage multiple terminals. The backend API is configured with its own `package.json` that automatically activates the Python virtual environment and starts the server alongside the React frontend.
 
 From the root directory, simply run:
+
 ```bash
 pnpm dev
 ```
+
 Turborepo will concurrently start both the FastAPI/WebSocket backend and the Vite frontend.
 Visit `http://localhost:5173` to start playing!
