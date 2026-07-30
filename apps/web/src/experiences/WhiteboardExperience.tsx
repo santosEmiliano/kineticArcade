@@ -16,17 +16,68 @@ const SIZES = [
 
 export default function WhiteboardExperience() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const isDrawing = useRef(false)
   
   // Visual states controlled by the UI
   const [activeColor, setActiveColor] = useState(COLORS[0].value);
   const [activeSize, setActiveSize] = useState(SIZES[1].size);
 
   const handleClear = () => {
-    // TODO: [USER] Implement canvas clearing logic here
-    console.log("Clear canvas clicked");
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
   };
 
-  // TODO: [USER] Implement mouse/touch listeners here to draw on the canvas
+  const iniciarDibujo = (event: unknown) => {
+    isDrawing.current = true;
+
+    const rect = canvasRef.current.getBoundingClientRect();
+    const scaleX = canvasRef.current.width / rect.width; 
+    const scaleY = canvasRef.current.height / rect.height;  
+
+    const x = event.nativeEvent.offsetX * scaleX;
+    const y = event.nativeEvent.offsetY * scaleY;
+
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+  }
+
+  const dibujar = (event: unknown) => {
+    if (!isDrawing.current) return;
+
+    const rect = canvasRef.current.getBoundingClientRect();
+    const scaleX = canvasRef.current.width / rect.width; 
+    const scaleY = canvasRef.current.height / rect.height;  
+
+    const x = event.nativeEvent.offsetX * scaleX;
+    const y = event.nativeEvent.offsetY * scaleY;
+
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    ctx.lineTo(x, y);
+    ctx.stroke();
+  }
+
+  const detenerDibujo = (event: unknown) => {
+    isDrawing.current = false;
+
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    ctx.closePath();
+  }
 
   return (
     <div className="w-full h-[600px] bg-white rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.15)] border border-cozy-200 relative overflow-hidden flex flex-col items-center justify-center">
@@ -106,6 +157,10 @@ export default function WhiteboardExperience() {
         className="absolute inset-0 w-full h-full z-10 cursor-crosshair touch-none"
         width={1000}
         height={600}
+        onMouseDown={iniciarDibujo}
+        onMouseMove={dibujar}
+        onMouseUp={detenerDibujo}
+        onMouseLeave={detenerDibujo}
       />
       
     </div>
