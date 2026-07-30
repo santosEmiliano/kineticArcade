@@ -1,7 +1,7 @@
-import Header from './components/Header';
-import { HandOverlay } from './components/HandOverlay';
-import { VirtualCursor } from './components/VirtualCursor';
-import DemoWarningModal from './components/DemoWarningModal';
+import Header from './components/common/Header';
+import { HandOverlay } from './components/common/HandOverlay';
+import { VirtualCursor } from './components/common/VirtualCursor';
+import DemoWarningModal from './components/common/DemoWarningModal';
 import Home from './pages/Home'
 import GameScreen from './pages/GameScreen'
 

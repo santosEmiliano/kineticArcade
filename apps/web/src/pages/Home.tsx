@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import type { PanInfo } from 'framer-motion';
-import Shelf from '../components/Shelf';
-import Cartridge from '../components/Cartridge';
-import VHSPlayer from '../components/VHSPlayer';
-import { playInsertSound } from '../components/utils'
+import Shelf from '../components/gallery/Shelf';
+import Cartridge from '../components/gallery/Cartridge';
+import VHSPlayer from '../components/gallery/VHSPlayer';
+import { playInsertSound } from '../components/common/utils'
 
 // Get all available game engine files
 const enginePaths = Object.keys(import.meta.glob('../games/*Engine.tsx'));

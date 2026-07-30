@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import Cartridge from './Cartridge';
-import { useHandTracking } from '../context/HandTrackingContext';
+import { useHandTracking } from '../../context/HandTrackingContext';
 
 interface VHSPlayerProps {
   insertingGame?: Record<string, unknown>;
