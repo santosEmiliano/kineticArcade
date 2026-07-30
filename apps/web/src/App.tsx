@@ -4,22 +4,28 @@ import { VirtualCursor } from './components/VirtualCursor';
 import Home from './pages/Home'
 import GameScreen from './pages/GameScreen'
 
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, useLocation } from 'react-router-dom'
+import { AnimatePresence } from 'framer-motion'
 import { useHandTracking } from './context/HandTrackingContext'
 
 function App() {
   const { hands, cameraStatus, setCameraStatus, isPinching } = useHandTracking();
+  const location = useLocation();
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans selection:bg-indigo-500/30">
+    <div className="h-screen w-screen overflow-hidden bg-cozy-100 bg-[url('/bg-cozy.jpg')] bg-cover bg-center bg-no-repeat font-cozy flex flex-col selection:bg-cozy-accent selection:text-white">
       <VirtualCursor x={hands?.[8]?.x} y={hands?.[8]?.y} isPinching={isPinching} />
       <HandOverlay landmarks={hands} />
       <Header cameraStatus={cameraStatus} setCameraStatus={setCameraStatus}/>
     
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/game/:gameId" element={<GameScreen />} />
-      </Routes>
+      <div className="flex-1 overflow-hidden flex flex-col relative">
+        <AnimatePresence mode="wait">
+          <Routes location={location} key={location.pathname}>
+            <Route path="/" element={<Home />} />
+            <Route path="/game/:gameId" element={<GameScreen />} />
+          </Routes>
+        </AnimatePresence>
+      </div>
     </div>
   )
 }
