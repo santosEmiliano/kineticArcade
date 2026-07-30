@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import Cartridge from './Cartridge';
 import { useHandTracking } from '../context/HandTrackingContext';
@@ -70,7 +70,7 @@ export default function VHSPlayer({ insertingGame }: VHSPlayerProps) {
             transition={{ duration: 1.0, ease: "easeInOut" }}
             className="absolute z-20 pointer-events-none"
           >
-            <Cartridge isStatic {...insertingGame} />
+            <Cartridge isStatic title={insertingGame.title as string} icon={insertingGame.icon as React.ReactNode} />
           </motion.div>
         )}
       </div>

@@ -6,34 +6,23 @@ export default function PongEngine() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { hands, cameraStatus, isPinching } = useHandTracking();
 
-  // Lazy initialization of useRef to avoid calling Math.random() on every render
-  const gameState = useRef<{
-    playerY: number; cpuY: number; playerScore: number; cpuScore: number;
-    ballX: number; ballY: number; ballVX: number; ballVY: number;
-    playing: boolean; paddleWidth: number; paddleHeight: number;
-    ballSize: number; cpuSpeed: number; keys: Record<string, boolean>;
-  } | null>(null);
-
-  if (gameState.current === null) {
-    gameState.current = {
-      playerY: 50,
-      cpuY: 50,
-      playerScore: 0,
-      cpuScore: 0,
-      ballX: 50,
-      ballY: 50,
-      // eslint-disable-next-line react-hooks/purity
-      ballVX: Math.random() > 0.5 ? 200 : -200,
-      // eslint-disable-next-line react-hooks/purity
-      ballVY: Math.random() > 0.5 ? 200 : -200,
-      playing: true,
-      paddleWidth: 15,
-      paddleHeight: 80,
-      ballSize: 10,
-      cpuSpeed: 250,
-      keys: {}
-    };
-  }
+  // eslint-disable-next-line react-hooks/purity
+  const gameState = useRef({
+    playerY: 50,
+    cpuY: 50,
+    playerScore: 0,
+    cpuScore: 0,
+    ballX: 50,
+    ballY: 50,
+    ballVX: Math.random() > 0.5 ? 200 : -200,
+    ballVY: Math.random() > 0.5 ? 200 : -200,
+    playing: true,
+    paddleWidth: 15,
+    paddleHeight: 80,
+    ballSize: 10,
+    cpuSpeed: 250,
+    keys: {} as Record<string, boolean>
+  });
 
   // Physics and collision logic
   useGameLoop((deltaTime) => {
@@ -48,7 +37,6 @@ export default function PongEngine() {
     if (cameraStatus && hands) {
       gameState.current.playerY = hands[8].y * canvasRef.current.height;
 
-      if (gameState.current === null) return;
 
       if (gameState.current.playerY < 0) gameState.current.playerY = 0;
       if ((gameState.current.playerY + 80) > canvasRef.current.height) gameState.current.playerY = canvasRef.current.height - 80;

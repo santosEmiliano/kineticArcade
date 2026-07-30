@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion, PanInfo } from 'framer-motion';
+import { motion } from 'framer-motion';
+import type { PanInfo } from 'framer-motion';
 import Shelf from '../components/Shelf';
 import Cartridge from '../components/Cartridge';
 import VHSPlayer from '../components/VHSPlayer';
@@ -37,7 +38,7 @@ export default function Home() {
     if (currentPage > 0) setCurrentPage(p => p - 1);
   };
 
-  const handleDragEnd = (e: MouseEvent | TouchEvent | PointerEvent, info: PanInfo, gameId: string) => {
+  const handleDragEnd = (_e: MouseEvent | TouchEvent | PointerEvent, info: PanInfo, gameId: string) => {
     // Obtenemos las coordenadas exactas del mouse/dedo al soltar
     const { x, y } = info.point;
     const dropzone = document.getElementById('vhs-dropzone');
@@ -87,7 +88,7 @@ export default function Home() {
                 <Cartridge
                   title={game.title}
                   icon={game.icon}
-                  onDragEnd={(e, info) => handleDragEnd(e as MouseEvent | TouchEvent | PointerEvent, info, game.id)}
+                  onDragEnd={(_e, info) => handleDragEnd(_e as MouseEvent | TouchEvent | PointerEvent, info as PanInfo, game.id)}
                 />
               </div>
             ))}
