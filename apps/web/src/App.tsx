@@ -14,7 +14,7 @@ function App() {
   const location = useLocation();
 
   return (
-    <div className="h-screen w-screen overflow-hidden bg-cozy-100 bg-[url('/bg-cozy.jpg')] bg-cover bg-center bg-no-repeat font-cozy flex flex-col selection:bg-cozy-accent selection:text-white">
+    <div className="h-screen w-screen overflow-hidden bg-cozy-100 bg-[url('/bg-cozy.jpeg')] bg-cover bg-center bg-no-repeat font-cozy flex flex-col selection:bg-cozy-accent selection:text-white">
       {hands && <VirtualCursor x={hands[8].x} y={hands[8].y} isPinching={isPinching} />}
       {hands && <HandOverlay landmarks={hands} />}
       <Header cameraStatus={cameraStatus} setCameraStatus={setCameraStatus}/>
