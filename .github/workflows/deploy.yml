@@ -1,8 +1,13 @@
 name: Deploy to GitHub Pages
 
 on:
-  push:
-    branches: ["master", "main"]
+  workflow_run:
+    workflows: ["CI Pipeline"]
+    types:
+      - completed
+    branches:
+      - "master"
+      - "main"
 
   workflow_dispatch:
 
@@ -17,6 +22,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

@@ -6,7 +6,7 @@ import { BrowserRouter } from 'react-router-dom'
 import { HandTrackingProvider } from './context/HandTrackingContext'
 
 createRoot(document.getElementById('root')!).render(
-  <BrowserRouter>
+  <BrowserRouter basename={import.meta.env.BASE_URL}>
     <HandTrackingProvider>
       <App />
     </HandTrackingProvider>
