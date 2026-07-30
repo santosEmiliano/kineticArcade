@@ -1,6 +1,7 @@
 import Header from './components/Header';
 import { HandOverlay } from './components/HandOverlay';
 import { VirtualCursor } from './components/VirtualCursor';
+import DemoWarningModal from './components/DemoWarningModal';
 import Home from './pages/Home'
 import GameScreen from './pages/GameScreen'
 
@@ -26,6 +27,8 @@ function App() {
           </Routes>
         </AnimatePresence>
       </div>
+
+      <DemoWarningModal />
     </div>
   )
 }
