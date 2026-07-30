@@ -4,6 +4,7 @@ import { VirtualCursor } from './components/common/VirtualCursor';
 import DemoWarningModal from './components/common/DemoWarningModal';
 import Home from './pages/Home'
 import GameScreen from './pages/GameScreen'
+import ExperienceScreen from './pages/ExperienceScreen'
 
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
@@ -24,6 +25,7 @@ function App() {
           <Routes location={location} key={location.pathname}>
             <Route path="/" element={<Home />} />
             <Route path="/game/:gameId" element={<GameScreen />} />
+            <Route path="/experience/:experienceId" element={<ExperienceScreen />} />
           </Routes>
         </AnimatePresence>
       </div>
