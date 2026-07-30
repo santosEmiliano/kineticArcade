@@ -1,11 +1,18 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-
-import PongEngine from '../games/PongEngine';
+import { lazy, Suspense, useMemo } from 'react';
 
 export default function GameScreen() {
   const { gameId } = useParams();
   const navigate = useNavigate();
+
+  const Engine = useMemo(() => {
+    if (!gameId) return null;
+    const name = gameId.split('-').map(part => part.charAt(0).toUpperCase() + part.slice(1)).join('') + 'Engine';
+    return lazy(() => import(`../games/${name}.tsx`).catch(() => {
+       return { default: () => <div className="text-white font-mono text-xl">NO SIGNAL</div> }
+    }));
+  }, [gameId]);
 
   return (
     <motion.div 
@@ -58,7 +65,9 @@ export default function GameScreen() {
              {/* Game Engine */}
              <div className="mt-8 w-full flex justify-center items-center">
                <div className="origin-top" style={{ transform: 'scale(0.75)', height: '450px' }}>
-                 <PongEngine />
+                 <Suspense fallback={<div className="text-white font-mono text-xl animate-pulse mt-32">LOADING TAPE...</div>}>
+                   {Engine && <Engine />}
+                 </Suspense>
                </div>
              </div>
            </div>
