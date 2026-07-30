@@ -50,20 +50,17 @@ export default function Cartridge({ id, title, subtitle, icon, onDragEnd, isStat
       </div>
       
       {/* Front Sticker Label */}
-      <div className="w-full h-24 bg-[#F3EBE1] rounded-sm mt-4 relative shadow-[0_2px_5px_rgba(0,0,0,0.8)] border-b border-r border-[#D3C9BC] flex flex-col items-center justify-center overflow-hidden">
+      <div className="w-full h-24 bg-[#F3EBE1] rounded-sm mt-4 relative shadow-[0_2px_5px_rgba(0,0,0,0.8)] border-b border-r border-[#D3C9BC] flex flex-col overflow-hidden">
         
         {/* Classic red VHS stripe */}
-        <div className="absolute top-0 left-0 w-full h-3 bg-[#B25A40] opacity-90 border-b border-[#8A422D]" />
+        <div className="w-full h-4 bg-[#B25A40] border-b-2 border-[#8A422D]" />
         
         {/* Icon & Details */}
-        <div className="mt-3 flex gap-3 items-center w-full px-4">
-          <div className="scale-75 drop-shadow-sm bg-white/50 p-1 rounded-md">
+        <div className="flex flex-col items-center justify-center flex-1 w-full px-2 pb-2">
+          <div className="scale-75 drop-shadow-sm mb-1">
              {icon}
           </div>
-          <div className="flex flex-col items-start w-full">
-            <h3 className="text-[#2B231D] font-black text-sm leading-tight uppercase tracking-widest">{title}</h3>
-            <p className="text-[#8C7A6B] text-[8px] font-bold tracking-widest uppercase mt-0.5">{subtitle}</p>
-          </div>
+          <h3 className="text-[#2B231D] font-black text-sm leading-none uppercase tracking-widest text-center">{title}</h3>
         </div>
         
         {/* Side label details */}
