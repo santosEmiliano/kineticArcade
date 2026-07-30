@@ -15,14 +15,14 @@ export const VirtualCursor: React.FC<VirtualCursorProps> = ({ x, y, isPinching }
       const element = document.elementFromPoint(pixelX, pixelY) as HTMLElement;
       if(element) element.click();
     }
-  }, [isPinching])
+  }, [isPinching, x, y])
   
   // If no valid coordinates, don't render the cursor
   if (typeof x !== 'number' || typeof y !== 'number') return null;
   
   return (
     <div
-      className="fixed pointer-events-none z-[9999] transition-transform duration-75"
+      className="fixed pointer-events-none z-index: 9999 transition-transform duration-75"
       style={{
         // Convert the normalized coordinates to screen percentages
         left: `${x * 100}vw`,

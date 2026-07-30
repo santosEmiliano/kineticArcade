@@ -1,18 +1,19 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { lazy, Suspense, useMemo } from 'react';
+import { lazy, Suspense } from 'react';
+
+const NO_SIGNAL = { default: () => <div className="text-white font-mono text-xl">NO SIGNAL</div> };
+
+const ENGINES: Record<string, React.LazyExoticComponent<React.ComponentType<unknown>>> = {
+  'pong': lazy(() => import('../games/PongEngine.tsx').catch(() => NO_SIGNAL)),
+  'space-invaders': lazy(() => import('../games/SpaceInvadersEngine.tsx').catch(() => NO_SIGNAL)),
+};
 
 export default function GameScreen() {
   const { gameId } = useParams();
   const navigate = useNavigate();
 
-  const Engine = useMemo(() => {
-    if (!gameId) return null;
-    const name = gameId.split('-').map(part => part.charAt(0).toUpperCase() + part.slice(1)).join('') + 'Engine';
-    return lazy(() => import(`../games/${name}.tsx`).catch(() => {
-       return { default: () => <div className="text-white font-mono text-xl">NO SIGNAL</div> }
-    }));
-  }, [gameId]);
+  const Engine = gameId ? ENGINES[gameId] : null;
 
   return (
     <motion.div 
