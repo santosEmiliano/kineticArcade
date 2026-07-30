@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import Shelf from '../components/Shelf';
 import Cartridge from '../components/Cartridge';
 import VHSPlayer, { playInsertSound } from '../components/VHSPlayer';
@@ -36,7 +37,13 @@ export default function Home() {
   };
 
   return (
-    <main className="w-full h-full flex flex-col justify-between pt-4">
+    <motion.main 
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.95, filter: "blur(10px)" }}
+      transition={{ duration: 0.6, ease: "easeInOut" }}
+      className="w-full h-full flex flex-col justify-between pt-4"
+    >
       
       {/* MID SECTION: SHELF */}
       <div className="flex-1 flex flex-col justify-center max-w-7xl mx-auto w-full mt-4">
@@ -58,14 +65,15 @@ export default function Home() {
         <div className="mx-8 relative z-30">
           <Shelf>
             {GAMES.map((game) => (
-              <Cartridge
-                key={game.id}
-                id={game.id}
-                title={game.title}
-                subtitle={game.subtitle}
-                icon={game.icon}
-                onDragEnd={(e, info) => handleDragEnd(e, info, game.id)}
-              />
+              <div key={game.id} style={{ opacity: insertingId === game.id ? 0 : 1 }} className="transition-opacity duration-300">
+                <Cartridge
+                  id={game.id}
+                  title={game.title}
+                  subtitle={game.subtitle}
+                  icon={game.icon}
+                  onDragEnd={(e, info) => handleDragEnd(e, info, game.id)}
+                />
+              </div>
             ))}
           </Shelf>
         </div>
@@ -73,9 +81,9 @@ export default function Home() {
 
       {/* BOTTOM SECTION: CONSOLE */}
       <div className="mt-8 relative z-20">
-        <VHSPlayer isInserting={insertingId !== null} />
+        <VHSPlayer insertingGame={GAMES.find(g => g.id === insertingId)} />
       </div>
       
-    </main>
+    </motion.main>
   );
 }

@@ -8,18 +8,19 @@ export interface CartridgeProps {
   subtitle: string;
   icon?: React.ReactNode;
   onDragEnd?: (event: any, info: any) => void;
+  isStatic?: boolean;
 }
 
-export default function Cartridge({ id, title, subtitle, icon, onDragEnd }: CartridgeProps) {
+export default function Cartridge({ id, title, subtitle, icon, onDragEnd, isStatic }: CartridgeProps) {
   return (
     <motion.div
-      drag
-      dragSnapToOrigin
+      drag={!isStatic}
+      dragSnapToOrigin={!isStatic}
       dragElastic={0.2}
-      whileHover={{ y: -8, scale: 1.02 }}
-      whileTap={{ scale: 0.95, cursor: "grabbing" }}
+      whileHover={isStatic ? {} : { y: -8, scale: 1.02 }}
+      whileTap={isStatic ? {} : { scale: 0.95, cursor: "grabbing" }}
       onDragEnd={onDragEnd}
-      className="relative flex-shrink-0 w-48 h-64 bg-[#262626] rounded-md shadow-[0_10px_20px_rgba(0,0,0,0.5)] border-t-2 border-[#4A4A4A] border-b-[6px] border-[#0A0A0A] border-l-2 border-r-2 border-[#1A1A1A] flex flex-col items-center p-3 overflow-hidden cursor-grab group z-40"
+      className={`relative flex-shrink-0 w-48 h-64 bg-[#262626] rounded-md shadow-[0_10px_20px_rgba(0,0,0,0.5)] border-t-2 border-[#4A4A4A] border-b-[6px] border-[#0A0A0A] border-l-2 border-r-2 border-[#1A1A1A] flex flex-col items-center p-3 overflow-hidden z-40 ${!isStatic ? 'cursor-grab group' : ''}`}
       style={{ touchAction: "none" }}
     >
       {/* Molded plastic ridges at the top */}

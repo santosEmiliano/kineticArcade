@@ -1,4 +1,5 @@
 import { useParams, useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
 
 import PongEngine from '../games/PongEngine';
 
@@ -7,7 +8,13 @@ export default function GameScreen() {
   const navigate = useNavigate();
 
   return (
-    <div className="flex-1 flex flex-col items-center justify-start pt-8 animate-in fade-in zoom-in duration-700">
+    <motion.div 
+      initial={{ opacity: 0, scale: 0.8, filter: "blur(10px)" }}
+      animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+      exit={{ opacity: 0, y: 50, filter: "blur(10px)" }}
+      transition={{ duration: 0.7, ease: "easeOut" }}
+      className="flex-1 flex flex-col items-center justify-start pt-8"
+    >
       
       {/* CRT TV Container */}
       <div className="relative bg-[#222] p-6 rounded-[2.5rem] shadow-[0_30px_60px_rgba(0,0,0,0.8)] border-4 border-[#333] border-b-[24px] border-b-[#111] border-l-[10px] border-l-[#1a1a1a] max-w-4xl w-[90%] flex flex-col items-center">
@@ -58,6 +65,6 @@ export default function GameScreen() {
 
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
